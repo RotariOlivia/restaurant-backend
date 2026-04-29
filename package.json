@@ -1,0 +1,40 @@
+{
+  "name": "restaurant-backend",
+  "version": "1.0.0",
+  "description": "To make it easy for you to get started with GitLab, here's a list of recommended next steps.",
+  "main": "index.js",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "nodemon server.mjs",
+    "build": "echo 'Backend build completed - no compilation needed'",
+    "migrate": "knex migrate:latest --knexfile knexfile.cjs",
+    "seed": "knex seed:run --knexfile knexfile.cjs",
+    "deploy": "npm start"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/RotariOlivia/restaurant-backend.git"
+  },
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://gitlab.com/RotariOlivia/restaurant-backend/issues"
+  },
+  "homepage": "https://gitlab.com/RotariOlivia/restaurant-backend#readme",
+  "dependencies": {
+    "@vercel/blob": "^1.1.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.5.0",
+    "express": "^4.18.2",
+    "jsonwebtoken": "^9.0.2",
+    "knex": "^3.1.0",
+    "multer": "^2.0.1",
+    "node-fetch": "^3.3.2",
+    "node-forge": "^1.3.1",
+    "nodemon": "^3.1.10",
+    "pg": "^8.16.3",
+    "pg-types": "^4.0.2",
+    "serverless-http": "^3.2.0",
+    "update": "^0.7.4"
+  }
+}
