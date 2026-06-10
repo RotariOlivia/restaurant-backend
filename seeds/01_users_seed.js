@@ -19,4 +19,9 @@ exports.seed = async function (knex) {
       phone: '0745183457', confirm_password: '23416379944e641a8ad6bdbc95ef1859'
     },
   ]);
+
+  // Reset sequence for PostgreSQL to prevent duplicate key errors on insert
+  if (knex.client.config.client === 'pg' || knex.client.config.client === 'postgresql') {
+    await knex.raw('SELECT setval(\'users_id_seq\', COALESCE((SELECT MAX(id) FROM users), 1))');
+  }
 };

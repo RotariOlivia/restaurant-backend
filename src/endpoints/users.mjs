@@ -187,18 +187,17 @@ router.post('/register', async (req, res) => {
         const userEmail = await (await databaseManager.getKnex())('users').where('email', email).first();
         if (!userEmail) {
             // Insert the new user into the database
-            [newUserId] = await (await databaseManager.getKnex())('users')
+            const insertResult = await (await databaseManager.getKnex())('users')
                 .insert(userData)
                 .returning('id');
+            newUserId = typeof insertResult[0] === 'object' ? insertResult[0].id : insertResult[0];
 
-            const rightCode = await (await databaseManager.getKnex())('rights').where('right_code', right_code).first();
+            const rightCodeObj = await (await databaseManager.getKnex())('rights').where('right_code', right_code).first();
 
             await (await databaseManager.getKnex())('user_rights')
-
-                .where({ user_id: newUserId })
                 .insert({
                     user_id: newUserId,
-                    right_id: rightCode.id
+                    right_id: rightCodeObj.id
                 });
 
             sendJsonResponse(res, true, 201, "Utilizatorul a fost creat cu succes", { id: newUserId });
@@ -274,8 +273,3 @@ router.delete('/deleteUser/:userId', userAuthMiddleware, async (req, res) => {
 });
 
 export default router;
-
-
-
-
-

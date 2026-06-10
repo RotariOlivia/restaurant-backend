@@ -64,8 +64,9 @@ const runMigrations = async () => {
 
         // Check if database exists and show tables
         try {
-            const tables = await knex.raw('SHOW TABLES');
-            console.log('📋 Existing tables:', tables[0].map(table => Object.values(table)[0]));
+            const tables = await knex.raw("SELECT table_name FROM information_schema.tables WHERE table_schema = 'public'");
+            const tableList = tables.rows ? tables.rows.map(t => t.table_name) : (tables[0] ? tables[0].map(t => Object.values(t)[0]) : []);
+            console.log('📋 Existing tables:', tableList);
         } catch (error) {
             console.log('⚠️ Could not check tables:', error.message);
         }
@@ -76,8 +77,9 @@ const runMigrations = async () => {
 
         // Check tables after migrations
         try {
-            const tablesAfter = await knex.raw('SHOW TABLES');
-            console.log('📋 Tables after migrations:', tablesAfter[0].map(table => Object.values(table)[0]));
+            const tablesAfter = await knex.raw("SELECT table_name FROM information_schema.tables WHERE table_schema = 'public'");
+            const tableListAfter = tablesAfter.rows ? tablesAfter.rows.map(t => t.table_name) : (tablesAfter[0] ? tablesAfter[0].map(t => Object.values(t)[0]) : []);
+            console.log('📋 Tables after migrations:', tableListAfter);
         } catch (error) {
             console.log('⚠️ Could not check tables after migrations:', error.message);
         }
